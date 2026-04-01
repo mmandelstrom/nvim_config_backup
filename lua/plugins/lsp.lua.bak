@@ -1,0 +1,21 @@
+return {
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        clangd = {
+          cmd = { "clangd" },
+          filetypes = { "c", "cpp", "objc", "objcpp" },
+          root_dir = require("lspconfig.util").root_pattern("compile_commands.json", "compile_flags.txt", ".git"),
+          capabilities = (LazyVim and LazyVim.lsp and LazyVim.lsp.get_capabilities())
+            or require("lazyvim.util").lsp.get_capabilities(),
+        },
+      },
+    },
+  },
+}
+
+--[[
+          capabilities = require("cmp_nvim_lsp").default_capabilities(),
+
+--]]
